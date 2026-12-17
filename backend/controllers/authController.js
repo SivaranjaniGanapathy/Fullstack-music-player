@@ -61,9 +61,9 @@ const signup = async (req, res) => {
       token,
     });
   } catch (error) {
-    console.error("Signup not successfull");
-    res.status(500).json({ message: "Signup Error " });
-  }
+    console.error("Signup failed:", error.name, error.message);
+    res.status(500).json({ message: "Signup Error" });
+}
 };
 
 const login = async (req, res) => {
